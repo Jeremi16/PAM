@@ -1,0 +1,21 @@
+CREATE TABLE Laporan (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    judul TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    status TEXT NOT NULL,
+    dibuat_pada INTEGER NOT NULL
+);
+
+semua:
+SELECT * FROM Laporan ORDER BY dibuat_pada DESC;
+
+byId:
+SELECT * FROM Laporan WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO Laporan(id, judul, deskripsi, lokasi, status, dibuat_pada)
+VALUES (?, ?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM Laporan;

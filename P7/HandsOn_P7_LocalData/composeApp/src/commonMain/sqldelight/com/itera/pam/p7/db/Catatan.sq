@@ -1,0 +1,18 @@
+CREATE TABLE Catatan (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    judul TEXT NOT NULL,
+    isi TEXT NOT NULL,
+    dibuat_pada TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM Catatan ORDER BY id DESC;
+
+insert:
+INSERT INTO Catatan(judul, isi, dibuat_pada) VALUES (?, ?, ?);
+
+delete:
+DELETE FROM Catatan WHERE id = ?;
+
+count:
+SELECT COUNT(*) FROM Catatan;

@@ -1,0 +1,17 @@
+CREATE TABLE Draf (
+    kunci TEXT NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    diperbarui_pada INTEGER NOT NULL
+);
+
+ambilDraf:
+SELECT * FROM Draf WHERE kunci = ?;
+
+simpanDraf:
+INSERT OR REPLACE INTO Draf(kunci, judul, deskripsi, lokasi, diperbarui_pada)
+VALUES (?, ?, ?, ?, ?);
+
+hapusDraf:
+DELETE FROM Draf WHERE kunci = ?;
